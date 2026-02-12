@@ -7,6 +7,7 @@ import { SubHeading } from "../components/SubHeading";
 import { useNavigate } from "react-router-dom";
 import ReactLoading from "react-loading";
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 export const Signin = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
@@ -51,7 +52,7 @@ export const Signin = () => {
                         }
                         setIsLoading(true);
                         const response = await axios.post(
-                          "http://localhost:3000/api/v1/user/signin",
+                          `${API_BASE_URL}/api/v1/user/signin`,
                           {
                             username: username,
                             password: password,

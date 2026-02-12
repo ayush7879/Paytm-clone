@@ -11,3 +11,18 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
 }
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in-image {
+  animation: fadeIn 3s ease-in-out;
+  opacity: 0;
+  animation-fill-mode: forwards;
+}

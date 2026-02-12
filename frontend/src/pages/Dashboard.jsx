@@ -6,6 +6,7 @@ import axios from "axios";
 import { useSearchParams } from "react-router-dom";
 import ReactLoading from "react-loading";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 export const Dashboard = () => {
   const navigate = useNavigate();
   const [balance, setBalance] = useState("");
@@ -23,7 +24,7 @@ export const Dashboard = () => {
     }
     const fetchBalance = async (userId) => {
       const response = await axios.get(
-        "http://localhost:3000/api/v1/account/balance?userId=" + userId,
+        `${API_BASE_URL}/api/v1/account/balance?userId=` + userId,
         {
           headers: {
             Authorization: "Bearer " + localStorage.getItem("token"),
@@ -43,9 +44,8 @@ export const Dashboard = () => {
     <div
       className="h-screen"
       style={{
-        backgroundColor: "black"
-        , 
-        //#93e8f7
+        backgroundColor: "black",
+        //93e857
       }}
     >
       {!isLoading && (
@@ -60,7 +60,7 @@ export const Dashboard = () => {
               <img
                 src="https://upload.wikimedia.org/wikipedia/commons/4/42/Paytm_logo.png"
                 alt="Paytm footer"
-                className="rounded-xl w-full object-cover"
+                className="rounded-xl w-full object-cover fade-in-image"
               />
             </div>
           </footer>

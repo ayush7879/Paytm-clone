@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import ReactLoading from "react-loading";
+import { API_BASE_URL } from "../config";
 export const SendMoney = () => {
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(false);
@@ -54,7 +55,7 @@ export const SendMoney = () => {
                       setIsLoading(true);
                       setTimeout(() => {}, 4000);
                       const response = await axios.post(
-                        "http://localhost:3000/api/v1/account/transfer",
+                        `${API_BASE_URL}/api/v1/account/transfer`,
                         {
                           to: id,
                           amount,

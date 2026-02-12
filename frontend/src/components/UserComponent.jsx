@@ -4,6 +4,7 @@ import { Button } from "./Button";
 import { useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 export const UserComponent = ({ username }) => {
   // Replace with backend call
   const [users, setUsers] = useState([]);
@@ -11,7 +12,7 @@ export const UserComponent = ({ username }) => {
   useEffect(() => {
     try {
       axios
-        .get("http://localhost:3000/api/v1/user/bulk?filter=" + filter)
+        .get(`${API_BASE_URL}/api/v1/user/bulk?filter=` + filter)
         .then((response) => {
           setUsers(response.data.user);
         });

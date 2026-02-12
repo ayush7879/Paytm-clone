@@ -11,8 +11,10 @@ app.use(express.json());
 
 app.use('/api/v1', routeRouter);
 
-app.listen(3000, function () {
-    console.log("Port 3000 is running")
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, function () {
+    console.log(`Server running on port ${PORT}`)
 })
 
 

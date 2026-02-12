@@ -7,6 +7,7 @@ import { SubHeading } from "../components/SubHeading";
 import { useNavigate } from "react-router-dom";
 import ReactLoading from "react-loading";
 import axios from "axios";
+import { API_BASE_URL } from "../config";
 export const Signup = () => {
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
@@ -76,7 +77,7 @@ export const Signup = () => {
                       localStorage.getItem("token") != undefined
                     ) {
                       const verify = await axios.post(
-                        "http://localhost:3000/api/v1/user/me",
+                        `${API_BASE_URL}/api/v1/user/me`,
                         {
                           token: localStorage.getItem("token"),
                         }
@@ -87,7 +88,7 @@ export const Signup = () => {
                         navigate("/dashboard");
                       } else {
                         const response = await axios.post(
-                          "http://localhost:3000/api/v1/user/signup",
+                          `${API_BASE_URL}/api/v1/user/signup`,
                           {
                             username: username,
                             password: password,
